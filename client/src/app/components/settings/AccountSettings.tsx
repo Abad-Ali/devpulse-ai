@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, KeyRound, Mail, UserRoundPen, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, KeyRound, Mail, UserRoundPen, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import UpdateProfileDialog from "../user/UpdateProfileDialog";
 
 const AccountSettings = () => {
   return (
@@ -37,10 +38,9 @@ const AccountSettings = () => {
             </p>
           </div>
 
-          <Button type="button" variant="outline" size="sm" className="h-9 cursor-pointer rounded-lg border-border/70 bg-background/60 px-3 text-xs font-medium shadow-none transition-all hover:bg-muted sm:self-center">
-            Edit Profile
-            <ArrowRight className="ml-2 size-3.5"/>
-          </Button>
+          <div className="flex justify-end">
+            <UpdateProfileDialog/>
+          </div>
         </div>
 
         <div className="mx-5 border-t border-border/60"/>
@@ -59,10 +59,9 @@ const AccountSettings = () => {
             </p>
           </div>
 
-          <Button type="button" variant="outline" size="sm" className="h-9 cursor-pointer rounded-lg border-border/70 bg-background/60 px-3 text-xs font-medium shadow-none transition-all hover:bg-muted sm:self-center">
-            Change Password
-            <ArrowRight className="ml-2 size-3.5"/>
-          </Button>
+          <div className="flex justify-end">
+            ChangePasswordDialog
+          </div>
         </div>
 
         <div className="mx-5 border-t border-border/60"/>
