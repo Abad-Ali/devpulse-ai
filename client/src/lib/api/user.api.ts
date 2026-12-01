@@ -9,3 +9,8 @@ export const getProfile = async (username:string) => {
   const res = await api.get(`/users/${username}`);
   return res.data; 
 };
+
+export const updateProfile = async (data: FormData) => { 
+  const res = await api.patch('/users/me', data);
+  return res.data; 
+};
