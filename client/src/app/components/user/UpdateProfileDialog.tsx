@@ -75,7 +75,54 @@ const UpdateProfileDialog = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("submited")
+  
+    if (!name.trim()) {
+      toast.error("Please enter your name.");
+      return;
+    }
+  
+    if (!username.trim()) {
+      toast.error("Please enter your username.");
+      return;
+    }
+  
+    const formData = new FormData();
+    formData.append("name", name.trim());
+    formData.append("username", username.trim());
+    formData.append("email", email.trim());
+    formData.append("bio", bio.trim());
+  
+    if (file) {
+      formData.append("avatar", file);
+    }
+  
+    try {
+      setLoading(true);
+  
+      const data = await updateProfile(formData);
+  
+      if (data.success) {
+        toast.success(data.message || "Profile updated successfully!");
+  
+        if (data.user) {
+          dispatch(setUser(data.user));
+        }
+  
+        setOpen(false);
+        return;
+      } else {
+        toast.error(data.message || "Failed to update profile.");
+      }
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        const message = error.response?.data?.message || "Failed to update profile.";
+        toast.error(message);
+      } else {
+        toast.error("Something went wrong. Please try again.");
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
