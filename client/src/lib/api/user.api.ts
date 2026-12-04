@@ -14,3 +14,8 @@ export const updateProfile = async (data: FormData) => {
   const res = await api.patch('/users/me', data);
   return res.data; 
 };
+
+export const changePassword = async (data: payload) => {
+  const res = await api.patch('/users/me/password', data);
+  return res.data;
+}
