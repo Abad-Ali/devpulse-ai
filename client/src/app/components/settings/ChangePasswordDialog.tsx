@@ -84,7 +84,17 @@ export default function ChangePasswordDialog() {
         confirmPassword
       };
 
-      console.log("done");
+      const res = await changePassword(payload);
+
+      if (res.success) {
+        toast.success(res.message || "Password changed successfully.");
+        setFormData({
+          currentPassword: "",
+          newPassword: "",
+          confirmPassword: ""
+        });
+        setOpen(false);
+      }
     } catch (error) {
       if (axios.isAxiosError(error)) {
         const message = error.response?.data?.message || "Failed to update password.";
