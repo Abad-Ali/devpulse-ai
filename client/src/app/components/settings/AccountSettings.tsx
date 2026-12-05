@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowUpRight, KeyRound, Mail, UserRoundPen, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import UpdateProfileDialog from "../user/UpdateProfileDialog";
+import ChangePasswordDialog from "./ChangePasswordDialog";
+import DeleteAccount from "./DeleteAccount";
 
 const AccountSettings = () => {
   return (
@@ -60,7 +62,7 @@ const AccountSettings = () => {
           </div>
 
           <div className="flex justify-end">
-            ChangePasswordDialog
+            <ChangePasswordDialog/>
           </div>
         </div>
 
