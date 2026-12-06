@@ -16,17 +16,18 @@ import { useRouter } from "next/navigation";
 
 type Visibility = "public" | "private";
 
-const languages = ["javascript", "typescript", "python", "java", "cpp", "c", "go", "rust"];
+const languages = ["javascript", "python", "c", "cpp", "md", "txt", "json", "css", "html"];
 
 const languageLabels: Record<string, string> = {
   javascript: "JavaScript",
-  typescript: "TypeScript",
   python: "Python",
-  java: "Java",
-  cpp: "C++",
   c: "C",
-  go: "Go",
-  rust: "Rust",
+  cpp: "C++",
+  md: "Markdown",
+  txt: "Text",
+  json: "JSON",
+  css: "CSS",
+  html: "HTML",
 };
 
 const NewProgramForm = () => {
@@ -55,33 +56,33 @@ const NewProgramForm = () => {
     };
 
     
-        try {
-          setIsLoading(true);
+    try {
+      setIsLoading(true);
     
-          const res = await createProgram(data);
+      const res = await createProgram(data);
     
-          if (res.success) {
-            toast.success(res.message);
-            dispatch(addProgram(res.data));
-            setTitle("");
-            setDescription("");
-            setLanguage("javascript");
-            setVisibility("private");
-            router.push(`/programs/program/${res.data.id}`);
-            return;
-          }
+      if (res.success) {
+        toast.success(res.message);
+        dispatch(addProgram(res.data));
+        setTitle("");
+        setDescription("");
+        setLanguage("javascript");
+        setVisibility("private");
+        router.push(`/programs/${res.data.id}`);
+        return;
+      }
     
-          toast.error(res.message || "Failed to create program.");
-        } catch (error) {
-          if (axios.isAxiosError(error)) {
-            const message = error.response?.data?.message || "Failed to create program.";
-            toast.error(message);
-          } else {
-            toast.error("Something went wrong. Please try again.");
-          }
-        } finally {
-          setIsLoading(false);
-        }
+      toast.error(res.message || "Failed to create program.");
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        const message = error.response?.data?.message || "Failed to create program.";
+        toast.error(message);
+      } else {
+        toast.error("Something went wrong. Please try again.");
+      }
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (

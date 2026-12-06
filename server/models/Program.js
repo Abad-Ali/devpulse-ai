@@ -28,7 +28,7 @@ const programSchema = new mongoose.Schema(
       type: String,
       required: [true, "Programming language is required."],
       enum: {
-        values: ["javascript", "python", "c", "cpp"],
+        values: ["javascript", "python", "c", "cpp", "md", "txt", "json", "css", "html"],
         message: "Unsupported programming language.",
       },
       lowercase: true,
