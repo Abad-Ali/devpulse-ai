@@ -19,3 +19,8 @@ export const changePassword = async (data: payload) => {
   const res = await api.patch('/users/me/password', data);
   return res.data;
 }
+
+export const deleteAccount = async () => {
+  const res = await api.delete('/users/me/delete-account');
+  return res.data;
+}
