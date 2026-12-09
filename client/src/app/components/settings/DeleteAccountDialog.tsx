@@ -29,7 +29,14 @@ export default function DeleteAccountDialog() {
     try {
       setLoading(true);
 
-      console.log("deleted sucessfully");
+      const res = await deleteAccount();
+
+      if (res.success) {
+        toast.success(res.message || "Your account has been deleted successfully.");
+        setConfirmation("");
+        setOpen(false);
+        window.location.href = "/login";
+      }
     } catch (error) {
       if (axios.isAxiosError(error)) {
         const message = error.response?.data?.message || "Unable to delete your account. Please try again.";
