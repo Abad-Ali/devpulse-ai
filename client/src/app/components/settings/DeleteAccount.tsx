@@ -1,5 +1,6 @@
 "use client";
 import { Trash2, TriangleAlert } from "lucide-react";
+import DeleteAccountDialog from "./DeleteAccountDialog";
 
 const DeleteAccount = () => {
   return (
@@ -30,7 +31,7 @@ const DeleteAccount = () => {
             Your account will be deactivated and you will lose access to your account. To restore it, you must contact our support team. Self-service account recovery is not available.
           </p>
         </div>
-
+        <DeleteAccountDialog/>
       </div>
     </section>
   );
