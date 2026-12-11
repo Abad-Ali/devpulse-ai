@@ -114,6 +114,8 @@ const AccountSettings = () => {
           </div>
         </div>
       </div>
+
+      <DeleteAccount/>
     </div>
   );
 };
